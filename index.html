@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PES University — Academic Programs, Notices &amp; Admissions</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --soft: #f9fafc;
+      --ink: #172030;
+      --muted: #5a6578;
+      --border: #dfe5ee;
+      --navy: #0f2744;
+      --navy-dark: #091a30;
+      --accent: #c83e2b;
+      --gold: #d99b26;
+      --badge-bg: #eaf1fb;
+      --badge-ink: #16447a;
+      --ok-bg: #e7f6ed;
+      --ok-ink: #116b36;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(15, 39, 68, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 26px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: #cbd8ea;
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 115px;
+    }
+
+    .stat span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #c5d5ea;
+    }
+
+    .stat strong {
+      font-size: 1.25rem;
+    }
+
+    main {
+      padding: 24px 20px 48px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .search-input {
+      width: auto;
+      min-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+
+    .program-list, .notice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .item-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: var(--soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .item-main { flex: 1; min-width: 0; }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+
+    .meta {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .inline-form {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px;
+    }
+
+    .inquiry-row {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--soft);
+      margin-top: 10px;
+      font-size: 0.87rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-row">
+      <div class="brand">
+        <h1>PES University Portal</h1>
+        <p>Programs, Campus Notices &amp; Admissions Desk — Bengaluru</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span>Programs</span>
+          <strong id="stat-programs">0</strong>
+        </div>
+        <div class="stat">
+          <span>Notices</span>
+          <strong id="stat-notices">0</strong>
+        </div>
+        <div class="stat">
+          <span>Inquiries</span>
+          <strong id="stat-inquiries">0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <div>
+        <section class="card" aria-labelledby="programs-heading">
+          <h2 id="programs-heading">Academic Programs &amp; Courses</h2>
+          <p class="subtitle">Explore undergraduate and postgraduate degrees at PES University</p>
+
+          <div class="controls">
+            <div class="tabs" id="dept-tabs">
+              <button class="tab active" data-dept="All">All</button>
+              <button class="tab" data-dept="Engineering">Engineering</button>
+              <button class="tab" data-dept="Management">Management</button>
+              <button class="tab" data-dept="Design">Design</button>
+              <button class="tab" data-dept="Computing">Computing</button>
+            </div>
+            <input id="program-search" class="input search-input" type="search" placeholder="Search courses..." aria-label="Search courses" />
+          </div>
+
+          <div id="program-list" class="program-list">Loading programs...</div>
+        </section>
+
+        <section class="card" aria-labelledby="notices-heading">
+          <h2 id="notices-heading">Campus Notice Board</h2>
+          <p class="subtitle">Latest announcements, exam schedules &amp; campus events</p>
+
+          <div id="notice-list" class="notice-list">Loading notices...</div>
+
+          <form id="notice-form" class="inline-form">
+            <input id="notice-title" class="input" type="text" placeholder="New notice title..." required />
+            <select id="notice-tag" class="input">
+              <option value="Admissions">Admissions</option>
+              <option value="Academics">Academics</option>
+              <option value="Campus">Campus</option>
+              <option value="Placements">Placements</option>
+            </select>
+            <input id="notice-details" class="input" type="text" placeholder="Notice details..." required style="grid-column: 1 / -1;" />
+            <button type="submit" class="btn btn-primary" style="grid-column: 1 / -1;">Post Campus Notice</button>
+          </form>
+        </section>
+      </div>
+
+      <div>
+        <section class="card" aria-labelledby="inquiry-heading">
+          <h2 id="inquiry-heading">Admissions Inquiry</h2>
+          <p class="subtitle">Request counseling or program details from the PES Admissions Office</p>
+
+          <form id="inquiry-form" style="margin-top: 14px;">
+            <div class="field">
+              <label for="inq-name">Full Name</label>
+              <input id="inq-name" class="input" type="text" placeholder="e.g. Ananya Rao" required />
+            </div>
+            <div class="field">
+              <label for="inq-email">Email Address</label>
+              <input id="inq-email" class="input" type="email" placeholder="ananya@example.com" required />
+            </div>
+            <div class="field">
+              <label for="inq-phone">Phone Number</label>
+              <input id="inq-phone" class="input" type="tel" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="field">
+              <label for="inq-program">Interested Program</label>
+              <select id="inq-program" class="input" required></select>
+            </div>
+            <div class="field">
+              <label for="inq-message">Question / Note (Optional)</label>
+              <textarea id="inq-message" class="input" rows="3" placeholder="Ask about scholarships, hostel, or PESSAT dates..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width: 100%;">Submit Admissions Inquiry</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="recent-heading">
+          <h2 id="recent-heading">Recent Inquiries</h2>
+          <p class="subtitle">Saved live to the PES SQLite backend</p>
+          <div id="inquiry-list">No inquiries submitted yet.</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const state = {
+      programs: [],
+      notices: [],
+      inquiries: [],
+      activeDept: "All",
+      search: ""
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    async function api(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json" },
+        ...options
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Request failed");
+      return data;
+    }
+
+    async function loadDashboard() {
+      const data = await api("/api/dashboard");
+      state.programs = data.programs;
+      state.notices = data.notices;
+      state.inquiries = data.inquiries;
+      renderAll();
+    }
+
+    function renderStats() {
+      document.getElementById("stat-programs").textContent = state.programs.length;
+      document.getElementById("stat-notices").textContent = state.notices.length;
+      document.getElementById("stat-inquiries").textContent = state.inquiries.length;
+    }
+
+    function renderPrograms() {
+      const list = document.getElementById("program-list");
+      const select = document.getElementById("inq-program");
+      const prev = select.value;
+
+      select.innerHTML = state.programs.map(p =>
+        `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`
+      ).join("");
+      if (prev) select.value = prev;
+
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.programs.filter(p => {
+        const matchDept = state.activeDept === "All" || p.department === state.activeDept;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q);
+        return matchDept && matchQ;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<p class="subtitle">No programs match this filter.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => `
+        <div class="item-box">
+          <div class="item-main">
+            <div class="item-top">
+              <span class="item-title">${escapeHtml(p.name)}</span>
+              <span class="badge">${escapeHtml(p.department)}</span>
+              <span class="badge badge-ok">${escapeHtml(p.duration)}</span>
+            </div>
+            <p class="meta">${escapeHtml(p.summary)}</p>
+            <p class="meta"><strong>Campus:</strong> ${escapeHtml(p.campus)} · <strong>Intake:</strong> ${p.intake} seats</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="selectProgram('${escapeHtml(p.name).replace(/'/g, "\\'")}')">Inquire</button>
+        </div>
+      `).join("");
+    }
+
+    function renderNotices() {
+      const list = document.getElementById("notice-list");
+      if (!state.notices.length) {
+        list.innerHTML = `<p class="subtitle">No notices posted.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.notices.map(n => `
+        <div class="item-box">
+          <div class="item-main">
+            <div class="item-top">
+              <span class="item-title">${escapeHtml(n.title)}</span>
+              <span class="badge">${escapeHtml(n.tag)}</span>
+              <span class="meta" style="margin:0;">${escapeHtml(n.published_date)}</span>
+            </div>
+            <p class="meta">${escapeHtml(n.details)}</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="deleteNotice(${n.id})" title="Delete notice">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function renderInquiries() {
+      const list = document.getElementById("inquiry-list");
+      if (!state.inquiries.length) {
+        list.innerHTML = `<p class="subtitle" style="margin-top:10px;">No inquiries submitted yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.inquiries.map(inq => `
+        <div class="inquiry-row">
+          <div><strong>${escapeHtml(inq.full_name)}</strong> · <span class="badge">${escapeHtml(inq.program_name)}</span></div>
+          <div class="meta">${escapeHtml(inq.email)} · ${escapeHtml(inq.phone)}</div>
+          ${inq.message ? `<div class="meta" style="margin-top:4px;">"${escapeHtml(inq.message)}"</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderPrograms();
+      renderNotices();
+      renderInquiries();
+    }
+
+    window.selectProgram = (name) => {
+      document.getElementById("inq-program").value = name;
+      document.getElementById("inq-name").focus();
+      showToast(`Selected ${name}`);
+    };
+
+    window.deleteNotice = async (id) => {
+      try {
+        await api(`/api/notices/${id}`, { method: "DELETE" });
+        await loadDashboard();
+        showToast("Notice removed");
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    document.getElementById("dept-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      state.activeDept = btn.dataset.dept;
+      renderPrograms();
+    });
+
+    document.getElementById("program-search").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderPrograms();
+    });
+
+    document.getElementById("notice-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await api("/api/notices", {
+          method: "POST",
+          body: JSON.stringify({
+            title: document.getElementById("notice-title").value,
+            tag: document.getElementById("notice-tag").value,
+            details: document.getElementById("notice-details").value
+          })
+        });
+        e.target.reset();
+        await loadDashboard();
+        showToast("Campus notice posted");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    document.getElementById("inquiry-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await api("/api/inquiries", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: document.getElementById("inq-name").value,
+            email: document.getElementById("inq-email").value,
+            phone: document.getElementById("inq-phone").value,
+            program_name: document.getElementById("inq-program").value,
+            message: document.getElementById("inq-message").value
+          })
+        });
+        e.target.reset();
+        await loadDashboard();
+        showToast("Admissions inquiry submitted");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    loadDashboard().catch(err => showToast(err.message));
+  </script>
+</body>
+</html>
